@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Are you ready to pursue US Residency/Fellowship?</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ["Inter", "ui-sans-serif", "system-ui"] },
+          boxShadow: { soft: "0 10px 30px rgba(0,0,0,0.08)" },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <meta name="description" content="Self-assessment using an AI-style rubric to stratify prospective coaching clients for US residency/fellowship paths (IMGs)." />
+  <style>
+    .card { @apply bg-white rounded-2xl shadow-soft p-6; }
+    .chip { @apply inline-flex items-center rounded-full px-3 py-1 text-sm font-medium bg-slate-100; }
+    .badge { @apply rounded-full px-2.5 py-1 text-xs font-semibold; }
+    .stage { @apply text-xs font-semibold uppercase tracking-wide; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-slate-50 to-white min-h-screen text-slate-800">
+  <header class="max-w-4xl mx-auto px-4 pt-10">
+    <div class="card">
+      <div class="flex flex-col gap-3">
+        <div class="flex items-center gap-2"><span class="badge bg-indigo-100 text-indigo-700">Beta</span><span class="chip">IMG Coaching</span></div>
+        <h1 class="text-3xl md:text-4xl font-bold">Are you ready to pursue <span class="text-indigo-700">US Residency / Fellowship</span>?</h1>
+        <p class="text-slate-600">Answer a few questions and get an <strong>AI-style readiness score</strong>, your <strong>funnel stage</strong>, and a tailored plan. Built for IMGs considering the US pathway.</p>
+        <div class="text-sm text-slate-500">Made by <a class="underline" href="#" target="_blank" rel="noreferrer">Anderson Penha, MD</a>. This is an educational tool — not official advice.</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 py-8 grid grid-cols-1 gap-6">
+    <section class="card">
+      <form id="readinessForm" class="grid gap-6">
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium">Full name</label>
+            <input name="name" class="mt-1 w-full rounded-xl border-slate-200 focus:border-indigo-500 focus:ring-indigo-500" placeholder="Your name" required />
+          </div>
+          <div>
+            <label class="block text-sm font-medium">Email</label>
+            <input name="email" type="email" class="mt-1 w-full rounded-xl border-slate-200 focus:border-indigo-500 focus:ring-indigo-500" placeholder="you@example.com" required />
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium">Country of medical school</label>
+            <input name="country" class="mt-1 w-full rounded-xl border-slate-200 focus:border-indigo-500 focus:ring-indigo-500" placeholder="e.g., Brazil" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium">Graduation year (or expected)</label>
+            <input name="gradYear" type="number" class="mt-1 w-full rounded-xl border-slate-200 focus:border-indigo-500 focus:ring-indigo-500" placeholder="2025" />
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium">Preferred specialty</label>
+            <input name="specialty" class="mt-1 w-full rounded-xl border-slate-200 focus:border-indigo-500 focus:ring-indigo-500" placeholder="e.g., Anesthesiology, Pediatrics" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium">Timeline to apply</label>
+            <select name="timeline" class="mt-1 w-full rounded-xl border-slate-200 focus:border-indigo-500 focus:ring-indigo-500">
+              <option value=">24">In 2+ years</option>
+              <option value="18-24">18–24 months</option>
+              <option value="12-18">12–18 months</option>
+              <option value="6-12">6–12 months</option>
+              <option value="<6">In < 6 months</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Key readiness rubrics -->
+        <fieldset class="grid gap-4">
+          <legend class="font-semibold">Readiness rubrics</legend>
+
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="card">
+              <label class="block text-sm font-medium">English proficiency (self-rated)</label>
+              <input type="range" min="1" max="5" value="3" name="english" class="w-full" />
+              <div class="flex justify-between text-xs text-slate-500"><span>Basic</span><span>Native-like</span></div>
+            </div>
+            <div class="card">
+              <label class="block text-sm font-medium">USMLE Status</label>
+              <select name="usmle" class="mt-1 w-full rounded-xl border-slate-200 focus:border-indigo-500 focus:ring-indigo-500">
+                <option value="none">Haven't started</option>
+                <option value="prep">Studying</option>
+                <option value="step1">Step 1 passed</option>
+                <option value="step12">Step 1 + 2 passed</option>
+                <option value="all">All exams done (inc. OET/ECFMG)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="card">
+              <label class="block text-sm font-medium">ECFMG Certification</label>
+              <select name="ecfmg" class="mt-1 w-full rounded-xl border-slate-200 focus:border-indigo-500 focus:ring-indigo-500">
+                <option value="no">Not started</option>
+                <option value="in-progress">In progress</option>
+                <option value="yes">Certified</option>
+              </select>
+            </div>
+            <div class="card">
+              <label class="block text-sm font-medium">US Clinical Experience (weeks)</label>
+              <input name="usce" type="number" min="0" class="mt-1 w-full rounded-xl border-slate-200 focus:border-indigo-500 focus:ring-indigo-500" placeholder="0" />
+            </div>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="card">
+              <label class="block text-sm font-medium">Letters of Recommendation</label>
+              <select name="lors" class="mt-1 w-full rounded-xl border-slate-200 focus:border-indigo-500 focus:ring-indigo-500">
+                <option value="0">None</option>
+                <option value="1-2">1–2 (non‑US)</option>
+                <option value="2-3">2–3 (mixed)</option>
+                <option value="3+US">3+ strong US-based</option>
+              </select>
+            </div>
+            <div class="card">
+              <label class="block text-sm font-medium">Visa/Work Authorization</label>
+              <select name="visa" class="mt-1 w-full rounded-xl border-slate-200 focus:border-indigo-500 focus:ring-indigo-500">
+                <option value="unknown">Unknown/need guidance</option>
+                <option value="eligible">Eligible for J‑1</option>
+                <option value="h1b">Likely H‑1B eligible</option>
+                <option value="gc">US Citizen/PR</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="card">
+              <label class="block text-sm font-medium">Portfolio assets</label>
+              <select name="portfolio" class="mt-1 w-full rounded-xl border-slate-200 focus:border-indigo-500 focus:ring-indigo-500">
+                <option value="none">None (CV needs work)</option>
+                <option value="basic">Updated CV only</option>
+                <option value="robust">CV + PS + activities</option>
+                <option value="stellar">Robust portfolio + mentorship</option>
+              </select>
+            </div>
+            <div class="card">
+              <label class="block text-sm font-medium">Budget & time capacity</label>
+              <select name="capacity" class="mt-1 w-full rounded-xl border-slate-200 focus:border-indigo-500 focus:ring-indigo-500">
+                <option value="low">Low (>$200/mo; <5h/week)</option>
+                <option value="medium">Medium ($200–$500/mo; 5–10h/week)</option>
+                <option value="high">High ($500+/mo; 10+h/week)</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="flex items-start gap-3">
+          <input id="consent" type="checkbox" class="mt-1" required />
+          <label for="consent" class="text-sm text-slate-600">I consent to share these responses for the purpose of receiving a readiness report and coaching options.</label>
+        </div>
+
+        <div class="flex flex-wrap gap-3">
+          <button type="submit" class="rounded-xl bg-indigo-600 text-white px-5 py-3 font-semibold hover:bg-indigo-700">Get my readiness score</button>
+          <button type="button" id="resetBtn" class="rounded-xl bg-slate-100 text-slate-800 px-5 py-3 font-semibold hover:bg-slate-200">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="results" class="hidden card">
+      <div class="flex items-center justify-between">
+        <h2 class="text-2xl font-bold">Your Result</h2>
+        <span id="stagePill" class="stage bg-slate-100 text-slate-700 px-3 py-1 rounded-full">Stage</span>
+      </div>
+      <p class="mt-2 text-slate-600">Below is your computed readiness score, mapped to our coaching funnel. You'll also see tailored next steps and a recommended package.</p>
+
+      <div class="grid md:grid-cols-3 gap-4 mt-6">
+        <div class="card">
+          <div class="text-sm text-slate-500">Score</div>
+          <div id="score" class="text-4xl font-bold">—</div>
+          <div id="scoreLabel" class="text-sm text-slate-500 mt-1">—</div>
+        </div>
+        <div class="card">
+          <div class="text-sm text-slate-500">Funnel Stage</div>
+          <div id="stage" class="text-2xl font-bold">—</div>
+          <div id="stageDesc" class="text-sm text-slate-500 mt-1">—</div>
+        </div>
+        <div class="card">
+          <div class="text-sm text-slate-500">Recommended Track</div>
+          <div id="track" class="text-xl font-semibold">—</div>
+          <div id="trackDesc" class="text-sm text-slate-500 mt-1">—</div>
+        </div>
+      </div>
+
+      <div class="mt-6">
+        <h3 class="font-semibold mb-2">Top reasons (explainability)</h3>
+        <ul id="reasons" class="list-disc pl-5 text-slate-700"></ul>
+      </div>
+
+      <div class="mt-6 grid md:grid-cols-2 gap-4">
+        <a id="bookLink" href="#" target="_blank" class="card hover:bg-slate-50">
+          <div class="text-sm text-slate-500">Action</div>
+          <div class="text-lg font-semibold">Book intro call</div>
+          <div class="text-sm text-slate-500">15–20 min discovery (Calendly)</div>
+        </a>
+        <button id="downloadCsv" class="card text-left hover:bg-slate-50">
+          <div class="text-sm text-slate-500">CRM</div>
+          <div class="text-lg font-semibold">Download CSV row</div>
+          <div class="text-sm text-slate-500">One‑click export for your pipeline</div>
+        </button>
+      </div>
+    </section>
+
+    <section class="card">
+      <details>
+        <summary class="cursor-pointer font-semibold">How the scoring works (AI-style rubric)</summary>
+        <div class="mt-3 text-sm text-slate-600 space-y-2">
+          <p>We compute a weighted readiness score (0–100) using a rules-based model inspired by logistic scoring. Each feature contributes positive/negative points and triggers flags that shift you up/down stages.</p>
+          <ul class="list-disc pl-5">
+            <li><strong>USMLE & ECFMG</strong>: up to 35 pts</li>
+            <li><strong>USCE & LoRs</strong>: up to 30 pts</li>
+            <li><strong>English & Portfolio</strong>: up to 20 pts</li>
+            <li><strong>Timeline, Visa, Capacity</strong>: up to 15 pts</li>
+          </ul>
+          <p>Stages map to marketing/sales readiness:</p>
+          <ul class="list-disc pl-5">
+            <li><strong>New</strong> (0–19), <strong>Nurturing</strong> (20–39), <strong>MQL</strong> (40–59), <strong>SQL</strong> (60–74), <strong>Proposal</strong> (75–84), <strong>Won</strong> (≥85 with &lt;=6 mo timeline). Post-enrollment: <strong>Onboarding → Active → Alumni</strong>.</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <footer class="pb-16 text-center text-xs text-slate-500">© <span id="year"></span> IMG Coaching — Educational use only.</footer>
+  </main>
+
+  <script>
+    const form = document.getElementById('readinessForm');
+    const results = document.getElementById('results');
+    const scoreEl = document.getElementById('score');
+    const scoreLabelEl = document.getElementById('scoreLabel');
+    const stageEl = document.getElementById('stage');
+    const stageDescEl = document.getElementById('stageDesc');
+    const stagePill = document.getElementById('stagePill');
+    const reasonsEl = document.getElementById('reasons');
+    const trackEl = document.getElementById('track');
+    const trackDescEl = document.getElementById('trackDesc');
+    const bookLink = document.getElementById('bookLink');
+    const downloadCsvBtn = document.getElementById('downloadCsv');
+    const resetBtn = document.getElementById('resetBtn');
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function weightUSMLE(v){
+      switch(v){
+        case 'all': return 35;
+        case 'step12': return 28;
+        case 'step1': return 18;
+        case 'prep': return 8;
+        default: return 0;
+      }
+    }
+    function weightECFMG(v){ return v==='yes'? 8 : (v==='in-progress'? 4 : 0); }
+    function weightUSCE(n){ n = Number(n||0); return Math.min(14, Math.floor(n/2)*2); } // 2 pts per 2 wks, cap 14
+    function weightLors(v){
+      if(v==='3+US') return 16;
+      if(v==='2-3') return 10;
+      if(v==='1-2') return 6;
+      return 0;
+    }
+    function weightEnglish(n){ n=Number(n||1); return (n-1)*3; } // 0..12
+    function weightPortfolio(v){ return {none:0,basic:5,robust:10,stellar:12}[v] || 0; }
+    function weightTimeline(v){ return {"<6":8,"6-12":6,"12-18":4,"18-24":2,">24":1}[v]||0; }
+    function weightVisa(v){ return {gc:5,h1b:4,eligible:3,unknown:1}[v]||0; }
+    function weightCapacity(v){ return {high:5,medium:3,low:1}[v]||0; }
+
+    function computeScore(data){
+      let pts = 0; const reasons = [];
+      const w1 = weightUSMLE(data.usmle); pts+=w1; if(w1) reasons.push(`USMLE progress contributed +${w1}`);
+      const w2 = weightECFMG(data.ecfmg); pts+=w2; if(w2) reasons.push(`ECFMG status +${w2}`);
+      const w3 = weightUSCE(data.usce); pts+=w3; if(w3) reasons.push(`USCE weeks +${w3}`);
+      const w4 = weightLors(data.lors); pts+=w4; if(w4) reasons.push(`Letters of rec +${w4}`);
+      const w5 = weightEnglish(data.english); pts+=w5; if(w5) reasons.push(`English level +${w5}`);
+      const w6 = weightPortfolio(data.portfolio); pts+=w6; if(w6) reasons.push(`Portfolio strength +${w6}`);
+      const w7 = weightTimeline(data.timeline); pts+=w7; if(w7) reasons.push(`Application timeline +${w7}`);
+      const w8 = weightVisa(data.visa); pts+=w8; if(w8) reasons.push(`Visa/work status +${w8}`);
+      const w9 = weightCapacity(data.capacity); pts+=w9; if(w9) reasons.push(`Budget/time capacity +${w9}`);
+
+      // Soft penalties & boosts ("AI guards")
+      if(data.usmle==='none' && data.timeline==='\u003C6') { pts -= 10; reasons.push('Penalty −10: very short timeline but exams not started'); }
+      if(Number(data.usce||0)===0 && (data.timeline==='\u003C6' || data.timeline==='6-12')) { pts -= 6; reasons.push('Penalty −6: near-term timeline without USCE'); }
+      if(data.english<=2) { pts -= 6; reasons.push('Penalty −6: English level likely to hinder interviews'); }
+      if(data.lors==='0' && Number(data.usce||0)===0) { pts -= 6; reasons.push('Penalty −6: no LoRs and no USCE'); }
+      if(data.portfolio==='stellar' && (data.usmle==='all' || data.usmle==='step12')) { pts += 4; reasons.push('Boost +4: strong portfolio aligned with exam completion'); }
+
+      // Normalize and cap 0..100
+      pts = Math.max(0, Math.min(100, pts));
+      return { pts: Math.round(pts), reasons };
+    }
+
+    function mapStage(pts, timeline){
+      let baseStage, desc;
+      if(pts<20){ baseStage='New'; desc='Awareness phase — needs fundamentals and planning.'; }
+      else if(pts<40){ baseStage='Nurturing'; desc='Engaged but early — build momentum and skills.'; }
+      else if(pts<60){ baseStage='MQL'; desc='Qualified by interest/fit — needs structured roadmap.'; }
+      else if(pts<75){ baseStage='SQL'; desc='High-fit prospect — ready for program consult.'; }
+      else if(pts<85){ baseStage='Proposal'; desc='Ready for bundle proposal and start date.'; }
+      else { baseStage='Won'; desc='Ready to enroll now (subject to availability).'; }
+
+      // Adjust with timeline edge: if <6 months and pts>=75 => nudge up
+      if((timeline==='\u003C6' || timeline==='6-12') && pts>=75 && baseStage!=='Won'){
+        baseStage='Proposal'; desc='Time-sensitive: propose package and kickoff plan.';
+      }
+      if((timeline==='\u003C6') && pts>=85){ baseStage='Won'; desc='Time-sensitive and high-score — enroll now.'; }
+      return { baseStage, desc };
+    }
+
+    function recommendTrack(data, pts){
+      // Map to your 3-course system
+      if(pts<40 || data.english<=2) return {
+        name: 'English Accelerator (6 weeks)',
+        desc: 'Medical English + OET focus; build core skills and study habits.'
+      };
+      if(pts<70 || ['prep','step1'].includes(data.usmle)) return {
+        name: 'USMLE Foundations Track',
+        desc: 'Content mastery, Q-bank strategy, and exam timeline control.'
+      };
+      return {
+        name: 'Application Track',
+        desc: 'Portfolio polish, program targeting, interview prep, and ERAS/Match.'
+      };
+    }
+
+    function stageColor(stage){
+      return {
+        'New':'bg-slate-100 text-slate-700',
+        'Nurturing':'bg-amber-100 text-amber-800',
+        'MQL':'bg-cyan-100 text-cyan-800',
+        'SQL':'bg-blue-100 text-blue-800',
+        'Proposal':'bg-indigo-100 text-indigo-800',
+        'Won':'bg-emerald-100 text-emerald-800'
+      }[stage] || 'bg-slate-100 text-slate-700';
+    }
+
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const fd = new FormData(form);
+      const data = Object.fromEntries(fd.entries());
+      data.english = Number(data.english);
+
+      const { pts, reasons } = computeScore(data);
+      const { baseStage, desc } = mapStage(pts, data.timeline);
+      const track = recommendTrack(data, pts);
+
+      scoreEl.textContent = pts;
+      scoreLabelEl.textContent = pts<40? 'Early': pts<70? 'Developing': 'Strong';
+      stageEl.textContent = baseStage;
+      stageDescEl.textContent = desc;
+      stagePill.textContent = baseStage;
+      stagePill.className = `stage px-3 py-1 rounded-full ${stageColor(baseStage)}`;
+      trackEl.textContent = track.name;
+      trackDescEl.textContent = track.desc;
+
+      reasonsEl.innerHTML = '';
+      reasons.slice(0,6).forEach(r=>{ const li=document.createElement('li'); li.textContent=r; reasonsEl.appendChild(li); });
+
+      // Set booking link by stage
+      const calendly = 'https://calendly.com/YOUR-CALENDLY/15min';
+      const pricing = 'https://YOUR-DOMAIN/pricing';
+      bookLink.href = (baseStage==='New' || baseStage==='Nurturing') ? pricing : calendly;
+
+      results.classList.remove('hidden');
+      results.scrollIntoView({behavior:'smooth'});
+
+      // Persist briefly for UX
+      try { localStorage.setItem('readinessLast', JSON.stringify({ data, pts, baseStage })); } catch(e){}
+    });
+
+    resetBtn.addEventListener('click', ()=>{
+      form.reset();
+      document.getElementById('consent').checked = false;
+      results.classList.add('hidden');
+    });
+
+    function toCsvRow(payload){
+      const headers = [
+        'timestamp','name','email','country','gradYear','specialty','timeline','english','usmle','ecfmg','usce','lors','visa','portfolio','capacity','score','stage','track'
+      ];
+      const now = new Date().toISOString();
+      const row = [
+        now, payload.data.name, payload.data.email, payload.data.country||'', payload.data.gradYear||'', payload.data.specialty||'', payload.data.timeline,
+        payload.data.english, payload.data.usmle, payload.data.ecfmg, payload.data.usce||0, payload.data.lors, payload.data.visa, payload.data.portfolio, payload.data.capacity,
+        payload.pts, payload.baseStage, payload.track.name
+      ];
+      return { headers, row };
+    }
+
+    downloadCsvBtn.addEventListener('click', ()=>{
+      const last = JSON.parse(localStorage.getItem('readinessLast')||'null');
+      if(!last){ alert('Run the assessment first.'); return; }
+      last.track = recommendTrack(last.data, last.pts);
+      const { headers, row } = toCsvRow(last);
+      const csv = headers.join(',') + '\n' + row.map(v=>`"${String(v).replaceAll('"','""')}"`).join(',');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'lead_readiness.csv';
+      document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    // Optional: webhook POST (Zapier/Make/Airtable). Leave commented to avoid CORS errors.
+    /*
+    async function postToWebhook(payload){
+      const WEBHOOK_URL = 'https://hooks.zapier.com/hooks/catch/XXXX/XXXX';
+      try { await fetch(WEBHOOK_URL, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload) }); } catch(e) { console.warn('Webhook failed', e); }
+    }
+    */
+  </script>
+</body>
+</html>
